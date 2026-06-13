@@ -110,7 +110,7 @@
             box-shadow: 0 0 25px rgba(238, 208, 213, 0.5);
         }
 
-        /* 🃏 三图联动布局 */
+        /* 🃏 三图布局 */
         .card-container {
             display: flex;
             justify-content: space-around;
@@ -143,14 +143,13 @@
             width: 100%;
             height: 100%;
             text-align: center;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1);
             transform-style: preserve-3d;
         }
         .card.is-flipped .card-inner {
             transform: rotateY(180deg);
         }
         
-        /* ⚠️ 核心修复：确保正面反面都拥有绝对定位与100%尺寸 */
         .card-face {
             position: absolute;
             width: 100%;
@@ -159,6 +158,7 @@
             backface-visibility: hidden;
             border-radius: 12px;
             box-sizing: border-box;
+            overflow: hidden;
         }
 
         /* 🌙 唯美月亮意象背面 */
@@ -176,15 +176,29 @@
             text-shadow: 0 0 10px rgba(255, 235, 133, 0.4);
         }
 
-        /* 🖼️ 精美艺术卡牌正面 */
+        /* 🖼️ 精美艺术卡牌正面（纯样式容器） */
         .card-front {
             background-color: #1c112d;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             border: 1px solid #eed0d5;
             transform: rotateY(180deg);
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 📸 原生图片样式：彻底规避移动端 3D 渲染 Bug */
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none; /* 没抽牌前完全隐藏 */
+            transition: transform 0.3s ease;
+        }
+        
+        /* 🔄 纯 2D 反向翻转类，绝不干扰外层 3D 轴 */
+        .img-reversed {
+            transform: rotate(180deg);
         }
 
         /* 📜 底部解压心理物语区域 */
@@ -239,7 +253,10 @@
                 <div class="card" id="card-0" onclick="handleCardClick(0, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
-                        <div class="card-face card-front" id="front-0"></div> </div>
+                        <div class="card-face card-front">
+                            <img id="img-0" src="" class="card-img" alt="潜意识映射">
+                        </div>
+                    </div>
                 </div>
                 <div class="card-label">✨ 过去 · 经验</div>
             </div>
@@ -247,7 +264,10 @@
                 <div class="card" id="card-1" onclick="handleCardClick(1, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
-                        <div class="card-face card-front" id="front-1"></div> </div>
+                        <div class="card-face card-front">
+                            <img id="img-1" src="" class="card-img" alt="潜意识映射">
+                        </div>
+                    </div>
                 </div>
                 <div class="card-label">✨ 现在 · 现状</div>
             </div>
@@ -255,7 +275,10 @@
                 <div class="card" id="card-2" onclick="handleCardClick(2, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
-                        <div class="card-face card-front" id="front-2"></div> </div>
+                        <div class="card-face card-front">
+                            <img id="img-2" src="" class="card-img" alt="潜意识映射">
+                        </div>
+                    </div>
                 </div>
                 <div class="card-label">✨ 未来 · 展望</div>
             </div>
@@ -268,13 +291,12 @@
     </div>
 
     <script>
-        // 🔒 验证密钥
         const VALID_CODES = ["RED666", "HEAL2026", "LUCKY777", "GIRLPOWER"];
 
-        // 🔮 完美匹配店长当前上传图片的【最终版定制数据库】
+        // 🔮 你的最终精简版数据库
         const tarotDatabase = [
             { name: "愚人", greek: "μωρός", image: "images/fool.jfif", upright: "一段充满惊喜的全新旅程正在向你招手。不要害怕未知，勇敢地向前迈出一步吧，宇宙会温柔地托住你。", reversed: "可能最近你有些盲目或过于焦虑了。给自己按个暂停键，慢下来才不会受委屈。" },
-            { name: "魔术师", greek: "μάγος", image: "images/magician.jfif", upright: "现在的你充满了吸引力和创造力。你手头拥有把梦想变成现实的所有资源和手腕，大胆去干吧！", reversed: "是不是觉得自己空有想法却无处施展？别急着自我怀疑，先把主动权牢牢抓在自己手里。" },
+            { name: "魔术师", greek: "μάγος", image: "images/magician.jfif", upright: "现在的你充满了吸引力和创造力。你手头拥有把梦想变成现实的所有资源 and 手腕，大胆去干吧！", reversed: "是不是觉得自己空有想法却无处施展？别急着自我怀疑，先把主动权牢牢抓在自己手里。" },
             { name: "女祭司", greek: "ἱέρεια", image: "images/priestess.jfif", upright: "你的直觉非常准。多给自己一点独处和静心的心时间，你其实早已知道最适合自己的答案。", reversed: "最近可能有些情绪化，或者太敏感了。试着把注意力放回自己身上，不要迎合别人。" },
             { name: "圣杯王后", greek: "βασίλισσα", image: "images/empress.jfif", upright: "你正散发着极致的温柔与情感魅力。你的直觉和同理心会让你在人际关系或感情中收获满满的爱与呵护。", reversed: "最近可能付出太多，把自己弄得很累。记住，在爱别人之前，先要把自己当成女王来宠爱。" },
             { name: "皇帝", greek: "αὐτοκράτωρ", image: "images/emperor.jfif", upright: "预示着你在搞事业、理财或掌控生活方面将展现出极强的理智，坚定的意志会帮你赢得胜利。", reversed: "注意最近自己是否过于紧绷或教条了。允许自己偶尔放松一下，没必要把所有责任都抗在肩上。" },
@@ -316,13 +338,16 @@
                 };
             });
 
+            // 还原卡牌状态并清理旧图片状态
             for (let i = 0; i < 3; i++) {
-                const cardElement = document.getElementById(`card-${i}`);
-                cardElement.classList.remove('is-flipped');
+                document.getElementById(`card-${i}`).classList.remove('is-flipped');
+                const cardImg = document.getElementById(`img-${i}`);
+                cardImg.style.display = 'none';
+                cardImg.src = '';
+                cardImg.classList.remove('img-reversed');
             }
 
             hasShuffled = true;
-            
             document.getElementById('res-title').innerText = "✨ 潜意识能量随机生成完毕";
             document.getElementById('res-text').innerText = "潜意识意象卡片已就绪。请从左到右依次点击卡片，查看专属于你的心灵映射物语。";
         }
@@ -334,15 +359,20 @@
             }
             
             const cardData = chosenCards[index];
-            const frontFace = document.getElementById(`front-${index}`);
+            const cardImg = document.getElementById(`img-${index}`);
 
-            frontFace.style.backgroundImage = `url(${cardData.image})`;
+            // 1. 注入图片地址并呈现显示
+            cardImg.src = cardData.image;
+            cardImg.style.display = 'block';
+
+            // 2. 完美的 2D 正反向翻转判定，绝不破坏外层 3D 翻转环境
             if (!cardData.isUpright) {
-                frontFace.style.transform = "rotateY(180deg) rotate(180deg)"; 
+                cardImg.classList.add('img-reversed');
             } else {
-                frontFace.style.transform = "rotateY(180deg) rotate(0deg)";
+                cardImg.classList.remove('img-reversed');
             }
 
+            // 3. 稳健触发翻牌
             cardElement.classList.add('is-flipped');
 
             const positions = ["【过去 · 经验】", "【现在 · 现状】", "【未来 · 展望】"];
