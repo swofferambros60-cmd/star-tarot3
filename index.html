@@ -149,6 +149,8 @@
         .card.is-flipped .card-inner {
             transform: rotateY(180deg);
         }
+        
+        /* ⚠️ 核心修复：确保正面反面都拥有绝对定位与100%尺寸 */
         .card-face {
             position: absolute;
             width: 100%;
@@ -215,13 +217,11 @@
 </head>
 <body>
 
-    <!-- ✨ 统一顶部车头 -->
     <div class="header">
         <h1>✨ 月亮治愈研究所 ✨</h1>
         <p>让意象照亮迷茫，在趣味测试中听听潜意识的温柔悄悄话</p>
     </div>
 
-    <!-- 🔑 第一幕：心理探索通道验证界面 -->
     <div id="password-screen">
         <h2>开启你的探索通道</h2>
         <p style="font-size:0.85rem; color:rgba(226,180,189,0.6); margin-bottom:20px;">请输入在主页获取的专属探索密钥</p>
@@ -230,45 +230,37 @@
         <button onclick="verifyPassword()">轻触开启探索</button>
     </div>
 
-    <!-- 🔮 第二幕：沉浸式潜意识图像抽取桌 -->
     <div id="game-screen">
         <p class="tip-text">请轻轻闭上双眼，深呼吸，将注意力集中在当下的感受上...</p>
         <button id="shuffle-btn" onclick="startTarotGame()">开启潜意识随机抽取</button>
 
         <div class="card-container">
-            <!-- 过去经验 -->
             <div class="card-slot">
                 <div class="card" id="card-0" onclick="handleCardClick(0, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
-                        <div class="card-front" id="front-0"></div>
-                    </div>
+                        <div class="card-face card-front" id="front-0"></div> </div>
                 </div>
                 <div class="card-label">✨ 过去 · 经验</div>
             </div>
-            <!-- 现在现状 -->
             <div class="card-slot">
                 <div class="card" id="card-1" onclick="handleCardClick(1, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
-                        <div class="card-front" id="front-1"></div>
-                    </div>
+                        <div class="card-face card-front" id="front-1"></div> </div>
                 </div>
                 <div class="card-label">✨ 现在 · 现状</div>
             </div>
-            <!-- 未来展望 -->
             <div class="card-slot">
                 <div class="card" id="card-2" onclick="handleCardClick(2, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
-                        <div class="card-front" id="front-2"></div>
-                    </div>
+                        <div class="card-face card-front" id="front-2"></div> </div>
                 </div>
                 <div class="card-label">✨ 未来 · 展望</div>
             </div>
         </div>
 
-        <!-- 📜 实时解压心理物语板 -->
         <div class="result-panel">
             <div class="result-title" id="res-title">🔮 意象投射测试已就绪</div>
             <div class="result-text" id="res-text">请先点击上方按钮开启随机抽取，随后由左至右依次翻开你的专属心理物语。</div>
@@ -276,10 +268,10 @@
     </div>
 
     <script>
-        // 🔒 自定义粉丝通关验证密钥
+        // 🔒 验证密钥
         const VALID_CODES = ["RED666", "HEAL2026", "LUCKY777", "GIRLPOWER"];
 
-        // 🔮 完美匹配你当前上传图片的定制版数据库
+        // 🔮 完美匹配店长当前上传图片的【最终版定制数据库】
         const tarotDatabase = [
             { name: "愚人", greek: "μωρός", image: "images/fool.jfif", upright: "一段充满惊喜的全新旅程正在向你招手。不要害怕未知，勇敢地向前迈出一步吧，宇宙会温柔地托住你。", reversed: "可能最近你有些盲目或过于焦虑了。给自己按个暂停键，慢下来才不会受委屈。" },
             { name: "魔术师", greek: "μάγος", image: "images/magician.jfif", upright: "现在的你充满了吸引力和创造力。你手头拥有把梦想变成现实的所有资源和手腕，大胆去干吧！", reversed: "是不是觉得自己空有想法却无处施展？别急着自我怀疑，先把主动权牢牢抓在自己手里。" },
@@ -287,14 +279,13 @@
             { name: "圣杯王后", greek: "βασίλισσα", image: "images/empress.jfif", upright: "你正散发着极致的温柔与情感魅力。你的直觉和同理心会让你在人际关系或感情中收获满满的爱与呵护。", reversed: "最近可能付出太多，把自己弄得很累。记住，在爱别人之前，先要把自己当成女王来宠爱。" },
             { name: "皇帝", greek: "αὐτοκράτωρ", image: "images/emperor.jfif", upright: "预示着你在搞事业、理财或掌控生活方面将展现出极强的理智，坚定的意志会帮你赢得胜利。", reversed: "注意最近自己是否过于紧绷或教条了。允许自己偶尔放松一下，没必要把所有责任都抗在肩上。" },
             { name: "星币三", greek: "τρικόκκο", image: "images/wheel.jfif", upright: "团队合作与成长的契机到了！你的才华和努力正在得到专业人士的认可，非常适合学习新技能或与人合作搞钱。", reversed: "可能在工作或学习中遇到了沟通不畅的小阻碍。别气馁，重新调整分工和心态，很快就能重回正轨。" },
-            { name: "恋人", greek: "οἱ ἀγαπῶντες", image: "images/lovers.jfif", upright: "超级甜蜜的暗示！代表着纯粹的爱、完美的和谐与心意相通。听从内心的选择，那一定是最棒的决定。", reversed: "沟通上可能会出现一些小误会，让你感到有些多疑。保持坦诚，别让一时的赌气伤了最爱的人。" },
+            { name: "恋人", greek: "οἱ ἀγαπώντες", image: "images/lovers.jfif", upright: "超级甜蜜的暗示！代表着纯粹的爱、完美的和谐与心意相通。听从内心的选择，那一定是最棒的决定。", reversed: "沟通上可能会出现一些小误会，让你感到有些多疑。保持坦诚，别让一时的赌气伤了最爱的人。" },
             { name: "星星", greek: "ἀστήρ", image: "images/star.jfif", upright: "就像夜空中最亮的那颗星，过去的伤痛正在慢慢痊愈，你会找回久违的平静与对未来美好的期盼。", reversed: "最近是不是觉得有点小迷茫？其实星光并没有消失，允许自己哭泣，但别忘了你本身就是会发光的存在。" }
         ];
 
         let chosenCards = []; 
         let hasShuffled = false; 
 
-        // 验证探索密钥
         function verifyPassword() {
             const userInput = document.getElementById('secret-code').value.trim().toUpperCase();
             if (VALID_CODES.includes(userInput)) {
@@ -305,7 +296,6 @@
             }
         }
 
-        // 🛠 Fisher-Yates 算法：实现完全不重复的高级随机抽取机制
         function startTarotGame() {
             let cardPool = [...tarotDatabase];
             
@@ -315,7 +305,7 @@
             }
             
             chosenCards = cardPool.slice(0, 3).map(card => {
-                const isUpright = Math.random() > 0.5; // 50% 正逆方向概率
+                const isUpright = Math.random() > 0.5; 
                 return {
                     name: card.name,
                     greek: card.greek,
@@ -328,9 +318,7 @@
 
             for (let i = 0; i < 3; i++) {
                 const cardElement = document.getElementById(`card-${i}`);
-                const frontFace = document.getElementById(`front-${i}`);
                 cardElement.classList.remove('is-flipped');
-                frontFace.style.backgroundImage = 'none'; 
             }
 
             hasShuffled = true;
@@ -339,7 +327,6 @@
             document.getElementById('res-text').innerText = "潜意识意象卡片已就绪。请从左到右依次点击卡片，查看专属于你的心灵映射物语。";
         }
 
-        // 🔄 点击翻牌处理
         function handleCardClick(index, cardElement) {
             if (!hasShuffled) {
                 alert("🔮 请先点击上方的【开启潜意识随机抽取】按钮注入探索能量哦！");
@@ -351,7 +338,7 @@
 
             frontFace.style.backgroundImage = `url(${cardData.image})`;
             if (!cardData.isUpright) {
-                frontFace.style.transform = "rotateY(180deg) rotate(180deg)"; // 反向卡片：180度倒置旋转
+                frontFace.style.transform = "rotateY(180deg) rotate(180deg)"; 
             } else {
                 frontFace.style.transform = "rotateY(180deg) rotate(0deg)";
             }
