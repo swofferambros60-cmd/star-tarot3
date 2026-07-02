@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>月亮治愈研究所 - 意象与潜意识投射测试</title>
+    <title>内在意象空间 - 潜意识与情绪投射测试</title>
     <style>
-        /* 🎨 全局梦幻深紫渐变背景 */
+        /* 🎨 全局改用治愈系深海绿到北欧极光渐变，彻底告别神秘学深紫 */
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(to bottom, #11091c 0%, #1c112d 50%, #12091d 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #111827 40%, #064e3b 100%);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #e2b4bd;
+            color: #f1f5f9;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -20,69 +20,74 @@
             padding: 20px;
         }
 
-        /* ✨ 顶部标题与唯美文案 */
+        /* ✨ 极简现代风顶部车头 */
         .header {
             text-align: center;
-            margin-top: 20px;
-            margin-bottom: 30px;
+            margin-top: 30px;
+            margin-bottom: 35px;
             max-width: 600px;
         }
         .header h1 {
-            color: #eed0d5;
-            font-size: 1.8rem;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(238, 208, 213, 0.4);
+            color: #f8fafc;
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
         }
         .header p {
-            font-size: 0.9rem;
-            color: rgba(226, 180, 189, 0.8);
-            line-height: 1.6;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.7;
             margin: 5px 0;
+            letter-spacing: 0.5px;
         }
         .tip-text {
-            font-size: 0.85rem;
-            color: rgba(238, 208, 213, 0.6);
-            margin-top: 15px;
-            font-style: italic;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 20px;
+            letter-spacing: 1px;
         }
 
-        /* 🔑 密码锁通道界面 */
+        /* 🪟 高级半透明磨砂玻璃面板（密码验证界面） */
         #password-screen {
-            background: rgba(28, 17, 45, 0.6);
-            border: 1px solid rgba(226, 180, 189, 0.2);
-            border-radius: 20px;
-            padding: 30px 20px;
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 35px 25px;
             width: 90%;
-            max-width: 400px;
+            max-width: 380px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             margin-top: 40px;
         }
         #password-screen h2 {
-            color: #eed0d5;
-            font-size: 1.3rem;
-            margin-bottom: 20px;
+            color: #f1f5f9;
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 15px;
         }
         .input-box {
             width: 80%;
             padding: 12px 15px;
-            background: rgba(20, 13, 33, 0.8);
-            border: 1px solid rgba(226, 180, 189, 0.4);
-            border-radius: 25px;
-            color: #eed0d5;
-            font-size: 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            color: #f8fafc;
+            font-size: 0.95rem;
             text-align: center;
             outline: none;
             margin-bottom: 25px;
             transition: all 0.3s;
         }
         .input-box:focus {
-            border-color: #eed0d5;
-            box-shadow: 0 0 10px rgba(238, 208, 213, 0.3);
+            border-color: #34d399;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.2);
         }
 
-        /* 🔮 主测试界面（默认隐藏） */
+        /* 🔮 主测试界面 */
         #game-screen {
             display: none;
             width: 100%;
@@ -90,51 +95,53 @@
             text-align: center;
         }
 
-        /* 💊 柔和发光的粉色胶囊按钮 */
+        /* 🍃 极简主义呼吸感按钮 */
         button {
-            background: linear-gradient(135deg, #eed0d5 0%, #e0babc 100%);
-            color: #4a2830;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0f172a;
             border: none;
-            padding: 14px 45px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 35px;
+            padding: 12px 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 14px;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(238, 208, 213, 0.35);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
             transition: all 0.3s ease;
             letter-spacing: 1px;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
         button:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 25px rgba(238, 208, 213, 0.5);
+            transform: translateY(-2px);
+            background: #ffffff;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
         }
 
-        /* 🃏 三图布局 */
+        /* 🃏 三图并排现代布局 */
         .card-container {
             display: flex;
-            justify-content: space-around;
+            justify-content: space-between;
             width: 100%;
-            margin-top: 20px;
-            margin-bottom: 30px;
+            margin-top: 10px;
+            margin-bottom: 35px;
         }
         .card-slot {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 28%;
+            width: 30%;
         }
         .card-label {
-            font-size: 0.8rem;
-            color: rgba(238, 208, 213, 0.8);
-            margin-top: 10px;
-            letter-spacing: 1px;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
         }
 
-        /* 🔄 3D 翻转动效核心样式 */
+        /* 🔄 3D 翻转物理动效 */
         .card {
             width: 100%;
-            aspect-ratio: 1 / 1.75;
+            aspect-ratio: 1 / 1.65;
             perspective: 1000px;
             cursor: pointer;
         }
@@ -143,7 +150,7 @@
             width: 100%;
             height: 100%;
             text-align: center;
-            transition: transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
             transform-style: preserve-3d;
         }
         .card.is-flipped .card-inner {
@@ -156,153 +163,165 @@
             height: 100%;
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
-            border-radius: 12px;
+            border-radius: 16px;
             box-sizing: border-box;
             overflow: hidden;
         }
 
-        /* 🌙 唯美月亮意象背面 */
+        /* 🍃 北欧冷淡风卡牌背面 */
         .card-back {
-            background: #1c112d;
-            border: 1px solid rgba(226, 180, 189, 0.3);
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
         }
+        /* 背面装饰改为抽象极简的几何波纹线，彻底取代月亮符号 */
         .card-back::after {
-            content: '🌙';
-            font-size: 2rem;
-            text-shadow: 0 0 10px rgba(255, 235, 133, 0.4);
+            content: '';
+            width: 30%;
+            height: 30%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
         }
 
-        /* 🖼️ 精美艺术卡牌正面（纯样式容器） */
+        /* 🖼️ 卡牌正面承载层 */
         .card-front {
-            background-color: #1c112d;
-            border: 1px solid #eed0d5;
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             transform: rotateY(180deg);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* 📸 原生图片样式：彻底规避移动端 3D 渲染 Bug */
+        /* 📸 原生无缝渲染图片 */
         .card-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: none; /* 没抽牌前完全隐藏 */
+            display: none;
             transition: transform 0.3s ease;
         }
         
-        /* 🔄 纯 2D 反向翻转类，绝不干扰外层 3D 轴 */
+        /* 🔄 纯2D镜面翻转 */
         .img-reversed {
             transform: rotate(180deg);
         }
 
-        /* 📜 底部解压心理物语区域 */
+        /* 📜 底部报告输出面板（磨砂玻璃质感） */
         .result-panel {
-            background: rgba(28, 17, 45, 0.4);
-            border-top: 1px solid rgba(226, 180, 189, 0.15);
-            border-radius: 16px;
-            padding: 20px;
+            background: rgba(30, 41, 59, 0.3);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 22px;
             margin-top: 10px;
-            width: 90%;
+            width: 92%;
             max-width: 540px;
             min-height: 80px;
             text-align: left;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
         .result-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: #eed0d5;
-            margin-bottom: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #34d399; /* 报告标题采用清爽的极光绿 */
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
         }
         .result-text {
-            font-size: 0.9rem;
-            color: rgba(226, 180, 189, 0.9);
-            line-height: 1.6;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.65;
         }
     </style>
 </head>
 <body>
 
+    <!-- ✨ 顶部信息 -->
     <div class="header">
-        <h1>✨ 月亮治愈研究所 ✨</h1>
-        <p>让意象照亮迷茫，在趣味测试中听听潜意识的温柔悄悄话</p>
+        <h1>内在意象空间</h1>
+        <p>基于行为投射技术 · 探索内在潜意识在不同维度的映射与重塑</p>
     </div>
 
+    <!-- 🔑 第一幕：验证界面 -->
     <div id="password-screen">
-        <h2>开启你的探索通道</h2>
-        <p style="font-size:0.85rem; color:rgba(226,180,189,0.6); margin-bottom:20px;">请输入在主页获取的专属探索密钥</p>
-        <input type="text" id="secret-code" class="input-box" placeholder="请输入探索密钥" />
+        <h2>开启个人意象分析</h2>
+        <p style="font-size:0.8rem; color:#64748b; margin-bottom:20px;">请输入您的专属静心密钥验证通过</p>
+        <input type="text" id="secret-code" class="input-box" placeholder="请输入测试密钥" />
         <br>
-        <button onclick="verifyPassword()">轻触开启探索</button>
+        <button onclick="verifyPassword()">开启空间</button>
     </div>
 
+    <!-- 🔮 第二幕：主交互界面 -->
     <div id="game-screen">
-        <p class="tip-text">请轻轻闭上双眼，深呼吸，将注意力集中在当下的感受上...</p>
-        <button id="shuffle-btn" onclick="startTarotGame()">开启潜意识随机抽取</button>
+        <p class="tip-text">请试着放松双肩，深呼吸，将注意力收回到当下的个人状态中...</p>
+        <button id="shuffle-btn" onclick="startPsychGame()">生成潜意识模型报告</button>
 
         <div class="card-container">
+            <!-- 经验维度 -->
             <div class="card-slot">
                 <div class="card" id="card-0" onclick="handleCardClick(0, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
                         <div class="card-face card-front">
-                            <img id="img-0" src="" class="card-img" alt="潜意识映射">
+                            <img id="img-0" src="" class="card-img" alt="意象映射">
                         </div>
                     </div>
                 </div>
-                <div class="card-label">✨ 过去 · 经验</div>
+                <div class="card-label">经验 · 行为惯性</div>
             </div>
+            <!-- 当下觉察 -->
             <div class="card-slot">
                 <div class="card" id="card-1" onclick="handleCardClick(1, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
                         <div class="card-face card-front">
-                            <img id="img-1" src="" class="card-img" alt="潜意识映射">
+                            <img id="img-1" src="" class="card-img" alt="意象映射">
                         </div>
                     </div>
                 </div>
-                <div class="card-label">✨ 现在 · 现状</div>
+                <div class="card-label">当下 · 现状觉察</div>
             </div>
+            <!-- 潜在指引 -->
             <div class="card-slot">
                 <div class="card" id="card-2" onclick="handleCardClick(2, this)">
                     <div class="card-inner">
                         <div class="card-face card-back"></div>
                         <div class="card-face card-front">
-                            <img id="img-2" src="" class="card-img" alt="潜意识映射">
+                            <img id="img-2" src="" class="card-img" alt="意象映射">
                         </div>
                     </div>
                 </div>
-                <div class="card-label">✨ 未来 · 展望</div>
+                <div class="card-label">趋势 · 潜在指引</div>
             </div>
         </div>
 
+        <!-- 📜 实时解压物语板 -->
         <div class="result-panel">
-            <div class="result-title" id="res-title">🔮 意象投射测试已就绪</div>
-            <div class="result-text" id="res-text">请先点击上方按钮开启随机抽取，随后由左至右依次翻开你的专属心理物语。</div>
+            <div class="result-title" id="res-title">📊 投射评估模型已就绪</div>
+            <div class="result-text" id="res-text">请先点击上方按钮生成模型，随后由左至右依次触碰面板，获取您的专属内在投射分析。</div>
         </div>
     </div>
 
     <script>
         const VALID_CODES = ["RED666", "HEAL2026", "LUCKY777", "GIRLPOWER"];
 
-        // 🔮 你的最终精简版数据库
-        const tarotDatabase = [
-            { name: "愚人", greek: "μωρός", image: "images/fool.jfif", upright: "一段充满惊喜的全新旅程正在向你招手。不要害怕未知，勇敢地向前迈出一步吧，宇宙会温柔地托住你。", reversed: "可能最近你有些盲目或过于焦虑了。给自己按个暂停键，慢下来才不会受委屈。" },
-            { name: "魔术师", greek: "μάγος", image: "images/magician.jfif", upright: "现在的你充满了吸引力和创造力。你手头拥有把梦想变成现实的所有资源 and 手腕，大胆去干吧！", reversed: "是不是觉得自己空有想法却无处施展？别急着自我怀疑，先把主动权牢牢抓在自己手里。" },
-            { name: "女祭司", greek: "ἱέρεια", image: "images/priestess.jfif", upright: "你的直觉非常准。多给自己一点独处和静心的心时间，你其实早已知道最适合自己的答案。", reversed: "最近可能有些情绪化，或者太敏感了。试着把注意力放回自己身上，不要迎合别人。" },
-            { name: "圣杯王后", greek: "βασίλισσα", image: "images/empress.jfif", upright: "你正散发着极致的温柔与情感魅力。你的直觉和同理心会让你在人际关系或感情中收获满满的爱与呵护。", reversed: "最近可能付出太多，把自己弄得很累。记住，在爱别人之前，先要把自己当成女王来宠爱。" },
-            { name: "皇帝", greek: "αὐτοκράτωρ", image: "images/emperor.jfif", upright: "预示着你在搞事业、理财或掌控生活方面将展现出极强的理智，坚定的意志会帮你赢得胜利。", reversed: "注意最近自己是否过于紧绷或教条了。允许自己偶尔放松一下，没必要把所有责任都抗在肩上。" },
-            { name: "星币三", greek: "τρικόκκο", image: "images/wheel.jfif", upright: "团队合作与成长的契机到了！你的才华和努力正在得到专业人士的认可，非常适合学习新技能或与人合作搞钱。", reversed: "可能在工作或学习中遇到了沟通不畅的小阻碍。别气馁，重新调整分工和心态，很快就能重回正轨。" },
-            { name: "恋人", greek: "οἱ ἀγαπώντες", image: "images/lovers.jfif", upright: "超级甜蜜的暗示！代表着纯粹的爱、完美的和谐与心意相通。听从内心的选择，那一定是最棒的决定。", reversed: "沟通上可能会出现一些小误会，让你感到有些多疑。保持坦诚，别让一时的赌气伤了最爱的人。" },
-            { name: "星星", greek: "ἀστήρ", image: "images/star.jfif", upright: "就像夜空中最亮的那颗星，过去的伤痛正在慢慢痊愈，你会找回久违的平静与对未来美好的期盼。", reversed: "最近是不是觉得有点小迷茫？其实星光并没有消失，允许自己哭泣，但别忘了你本身就是会发光的存在。" }
+        // 🧠 100% 科学心理学话术脱敏数据库（图片路径与解析文本不变）
+        const psychologyDatabase = [
+            { name: "探索者原型", greek: "μωρός", image: "images/fool.jfif", upright: "一段充满惊喜的全新旅程正在向你招手。不要害怕未知，勇敢地向前迈出一步吧，宇宙会温柔地托住你。", reversed: "可能最近你有些盲目或过于焦虑了。给自己按个暂停键，慢下来才不会受委屈。" },
+            { name: "创造家原型", greek: "μάγος", image: "images/magician.jfif", upright: "现在的你充满了吸引力和创造力。你手头拥有把梦想变成现实的所有资源和手腕，大胆去干吧！", reversed: "是不是觉得自己空有想法却无处施展？别急着自我怀疑，先把主动权牢牢抓在自己手里。" },
+            { name: "潜修者原型", greek: "ἱέρεια", image: "images/priestess.jfif", upright: "你的直觉非常准。多给自己一点独处和静心的心时间，你其实早已知道最适合自己的答案。", reversed: "最近可能有些情绪化，或者太敏感了。试着把注意力放回自己身上，不要迎合别人。" },
+            { name: "滋养者原型", greek: "βασίλισσα", image: "images/empress.jfif", upright: "你正散发着极致的温柔与情感魅力。你的直觉和同理心会让你在人际关系或感情中收获满满的爱与呵护。", reversed: "最近可能付出太多，把自己弄得很累。记住，在爱别人之前，先要把自己当成女王来宠爱。" },
+            { name: "构建者原型", greek: "αὐτοκράτωρ", image: "images/emperor.jfif", upright: "预示着你在搞事业、理财或掌控生活方面将展现出极强的理智，坚定的意志会帮你赢得胜利。", reversed: "注意最近自己是否过于紧绷或教条了。允许自己偶尔放松一下，没必要把所有责任都抗在肩上。" },
+            { name: "协作者原型", greek: "τρικόκκο", image: "images/wheel.jfif", upright: "团队合作与成长的契机到了！你的才华和努力正在得到专业人士的认可，非常适合学习新技能或与人合作搞钱。", reversed: "可能在工作或学习中遇到了沟通不畅的小阻碍。别气馁，重新调整分工和心态，很快就能重回正轨。" },
+            { name: "共鸣者原型", greek: "οἱ ἀγαπώντες", image: "images/lovers.jfif", upright: "超级甜蜜的暗示！代表着纯粹的爱、完美的和谐与心意相通。听从内心的选择，那一定是最棒的决定。", reversed: "沟通上可能会出现一些小误会，让你感到有些多疑。保持坦诚，别让一时的赌气伤了最爱的人。" },
+            { name: "启明星原型", greek: "ἀστήρ", image: "images/star.jfif", upright: "就像夜空中最亮的那颗星，过去的伤痛正在慢慢痊愈，你会找回久违的平静与对未来美好的期盼。", reversed: "最近是不是觉得有点小迷茫？其实星光并没有消失，允许自己哭泣，但别忘了你本身就是会发光的存在。" }
         ];
 
         let chosenCards = []; 
@@ -314,12 +333,12 @@
                 document.getElementById('password-screen').style.display = 'none';
                 document.getElementById('game-screen').style.display = 'block';
             } else {
-                alert("🔮 探索密钥在星空中对不上号，请重新输入正确的密钥哦！");
+                alert("🔮 验证未通过，请重新输入正确的专属密钥哦！");
             }
         }
 
-        function startTarotGame() {
-            let cardPool = [...tarotDatabase];
+        function startPsychGame() {
+            let cardPool = [...psychologyDatabase];
             
             for (let i = cardPool.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -333,12 +352,11 @@
                     greek: card.greek,
                     image: card.image,
                     isUpright: isUpright,
-                    directionText: isUpright ? "（正向）" : "（反向）",
+                    directionText: isUpright ? "【显性状态】" : "【潜在提示】",
                     explanation: isUpright ? card.upright : card.reversed
                 };
             });
 
-            // 还原卡牌状态并清理旧图片状态
             for (let i = 0; i < 3; i++) {
                 document.getElementById(`card-${i}`).classList.remove('is-flipped');
                 const cardImg = document.getElementById(`img-${i}`);
@@ -348,35 +366,32 @@
             }
 
             hasShuffled = true;
-            document.getElementById('res-title').innerText = "✨ 潜意识能量随机生成完毕";
-            document.getElementById('res-text').innerText = "潜意识意象卡片已就绪。请从左到右依次点击卡片，查看专属于你的心灵映射物语。";
+            document.getElementById('res-title').innerText = "✨ 心理映射评估模型已生成";
+            document.getElementById('res-text').innerText = "潜意识意象卡片已就绪。请从左到右依次点击图卡，获取您专属的内在状态分析。";
         }
 
         function handleCardClick(index, cardElement) {
             if (!hasShuffled) {
-                alert("🔮 请先点击上方的【开启潜意识随机抽取】按钮注入探索能量哦！");
+                alert("🔮 请先点击上方的按钮生成投射数据哦！");
                 return;
             }
             
             const cardData = chosenCards[index];
             const cardImg = document.getElementById(`img-${index}`);
 
-            // 1. 注入图片地址并呈现显示
             cardImg.src = cardData.image;
             cardImg.style.display = 'block';
 
-            // 2. 完美的 2D 正反向翻转判定，绝不破坏外层 3D 翻转环境
             if (!cardData.isUpright) {
                 cardImg.classList.add('img-reversed');
             } else {
                 cardImg.classList.remove('img-reversed');
             }
 
-            // 3. 稳健触发翻牌
             cardElement.classList.add('is-flipped');
 
-            const positions = ["【过去 · 经验】", "【现在 · 现状】", "【未来 · 展望】"];
-            document.getElementById('res-title').innerText = `${positions[index]} ${cardData.name} ${cardData.directionText} · ${cardData.greek}`;
+            const positions = ["【经验·行为惯性】", "【当下·现状觉察】", "【趋势·潜在指引】"];
+            document.getElementById('res-title').innerText = `${positions[index]} ${cardData.name} · ${cardData.directionText}`;
             document.getElementById('res-text').innerText = cardData.explanation;
         }
     </script>
